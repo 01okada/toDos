@@ -2,6 +2,8 @@ package com.projectOne.todos.entity;
 
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -34,9 +36,11 @@ public class User implements UserDetails {
     @Column(unique = true,length = 100,nullable = false)
     private String password;
 
+    @CreationTimestamp
     @Column(updatable = false, name ="created_at")
     private Date createdAt;
 
+    @UpdateTimestamp
     @Column(name = "update_at")
     private Date updateAt;
 
