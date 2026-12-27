@@ -43,9 +43,9 @@ public class AuthenticationServiceImpl implements AuthenticationService{
     private User buildNewUser(RegisterRequest input){
         User user = new User();
         user.setId(0);
-        user.getFirstName(input.getFirstName());
-        user.getLastName(input.getLastName());
-        user.getEmail(input.getEmail());
+        user.setFirstName(input.getFirstName());
+        user.setLastName(input.getLastName());
+        user.setEmail(input.getEmail());
         user.setPassword(passwordEncoder.encode(input.getPassword()));
         user.setAuthorities(initialAuthority());
         return user;
