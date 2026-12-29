@@ -1,10 +1,10 @@
 package com.projectOne.todos.service;
 
-import com.projectOne.todos.entity.User;
 
+import com.projectOne.todos.response.UserResponse;
 import org.springframework.security.access.AccessDeniedException;
 
 public interface UserService {
-    User getUserInfo() throws AccessDeniedException;
+    UserResponse getUserInfo() throws AccessDeniedException;
 
 }

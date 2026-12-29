@@ -1,6 +1,7 @@
 package com.projectOne.todos.controller;
 
 import com.projectOne.todos.entity.User;
+import com.projectOne.todos.response.UserResponse;
 import com.projectOne.todos.service.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,7 +24,7 @@ public class UserController {
     }
 
     @GetMapping("/info")
-    public User getUserInfo() {
+    public UserResponse getUserInfo() {
         return userService.getUserInfo();
     }
 }

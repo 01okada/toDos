@@ -1,8 +1,11 @@
 package com.projectOne.todos.service;
 
 
+
+import com.projectOne.todos.entity.Authority;
 import com.projectOne.todos.entity.User;
 import com.projectOne.todos.repository.UserRepository;
+import com.projectOne.todos.response.UserResponse;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -22,7 +25,7 @@ public class UserServiceImpl implements UserService{
 
     @Transactional(readOnly = true)
     @Override
-    public User getUserInfo() throws AccessDeniedException {
+    public UserResponse getUserInfo() throws AccessDeniedException {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated() ||
@@ -30,7 +33,13 @@ public class UserServiceImpl implements UserService{
             throw new AccessDeniedException("Authentication is required");
         }
 
-        return (User) authentication.getPrincipal();
+        User user = (User) authentication.getPrincipal();
+        return new UserResponse(
+                user.getId(),
+                user.getAuthorities().stream().map(auth ->(Authority) auth).toList(),
+                user.getEmail(),
+                user.getFirstName() + " " + user.getLastName()
+        );
 
     }
 }
