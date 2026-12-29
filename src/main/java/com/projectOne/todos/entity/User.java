@@ -107,7 +107,7 @@ public class User implements UserDetails {
         this.id = id;
     }
 
-    public String getFirstName(String firstName) {
+    public String getFirstName() {
         return this.firstName;
     }
 
@@ -115,7 +115,7 @@ public class User implements UserDetails {
         this.firstName = firstName;
     }
 
-    public String getLastName(String lastName) {
+    public String getLastName() {
         return this.lastName;
     }
 
@@ -123,7 +123,7 @@ public class User implements UserDetails {
         this.lastName = lastName;
     }
 
-    public String getEmail(String email) {
+    public String getEmail() {
         return this.email;
     }
 
