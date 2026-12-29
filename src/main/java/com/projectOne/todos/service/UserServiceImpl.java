@@ -6,6 +6,7 @@ import com.projectOne.todos.entity.Authority;
 import com.projectOne.todos.entity.User;
 import com.projectOne.todos.repository.UserRepository;
 import com.projectOne.todos.response.UserResponse;
+import com.projectOne.todos.util.FindAuthenticatedUser;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -19,22 +20,18 @@ import org.springframework.web.server.ResponseStatusException;
 public class UserServiceImpl implements UserService{
 
     private final UserRepository userRepository;
+    private final FindAuthenticatedUser findAuthenticatedUser;
 
-
-    public UserServiceImpl(UserRepository userRepository) {
+    public UserServiceImpl(UserRepository userRepository, FindAuthenticatedUser findAuthenticatedUser) {
         this.userRepository = userRepository;
+        this.findAuthenticatedUser = findAuthenticatedUser;
     }
+
 
     @Transactional(readOnly = true)
     @Override
     public UserResponse getUserInfo() throws AccessDeniedException {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated() ||
-                authentication.getPrincipal().equals("anonymousUser")) {
-            throw new AccessDeniedException("Authentication is required");
-        }
-
-        User user = (User) authentication.getPrincipal();
+       User user = findAuthenticatedUser.getAuthenticateduser();
         return new UserResponse(
                 user.getId(),
                 user.getAuthorities().stream().map(auth ->(Authority) auth).toList(),
@@ -46,13 +43,7 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public void deleteUser() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated() ||
-                authentication.getPrincipal().equals("anonymousUser")) {
-            throw new AccessDeniedException("Authentication is required");
-        }
-
-        User user = (User) authentication.getPrincipal();
+       User user = findAuthenticatedUser.getAuthenticateduser();
 
         if (isLastAdmin(user)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Admin cannot delete itself");
