@@ -46,7 +46,7 @@ public class TodoController {
 
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Delete todo for a user", description = "Delete todo for a signed in user")
-    @DeleteMapping("{/id}")
+    @DeleteMapping("/{id}")
     public void deleteTodo(@PathVariable @Min(1) long id){
         todoService.deleteTodo(id);
     }
