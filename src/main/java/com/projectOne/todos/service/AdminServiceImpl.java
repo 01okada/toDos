@@ -70,8 +70,8 @@ public class AdminServiceImpl implements AdminService{
                     user.getAuthorities().stream()
                             .map(auth -> (Authority) auth)
                             .toList(),
-                    user.getFirstName() + " " + user.getLastName(),
-                    user.getEmail()
+                    user.getEmail(),
+                    user.getFirstName() + " " + user.getLastName()
             );
         }
 }
