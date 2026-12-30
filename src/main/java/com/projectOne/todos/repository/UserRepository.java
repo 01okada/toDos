@@ -12,7 +12,7 @@ import java.util.Optional;
 public interface UserRepository extends CrudRepository<User, Long>{
     Optional<User> findByEmail(String email);
 
-    @Query("SELECT COUNT (u) FROM User u JOIN u.authorities a WHERE A.authority = 'ADMIN'")
+    @Query("SELECT COUNT (u) FROM User u JOIN u.authorities a WHERE a.authority = 'ADMIN'")
     long countAdminUsers();
 
 

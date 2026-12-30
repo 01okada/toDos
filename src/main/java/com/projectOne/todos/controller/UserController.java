@@ -1,13 +1,12 @@
 package com.projectOne.todos.controller;
 
 
+import com.projectOne.todos.request.PasswordUpdateRequest;
 import com.projectOne.todos.response.UserResponse;
 import com.projectOne.todos.service.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
 
 
 @Tag(name="user Rest API endpoints")
@@ -30,5 +29,11 @@ public class UserController {
     @DeleteMapping
     public void deleteUser (){
         userService.deleteUser();
+    }
+
+    @PutMapping("/password")
+    public void passwordUpdate(@Valid @RequestBody PasswordUpdateRequest passwordUpdateRequest) throws Exception{
+        userService.updatePassword(passwordUpdateRequest);
+
     }
 }
