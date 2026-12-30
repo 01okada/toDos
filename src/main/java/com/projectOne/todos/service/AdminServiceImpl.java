@@ -50,9 +50,15 @@ public class AdminServiceImpl implements AdminService{
 
     }
 
+    @Transactional
     @Override
-    public void deleteNonAdmin(long Id) {
+    public void deleteNonAdmin(long userId) {
+        Optional<User> user= userRepository.findById(userId);
 
+        if(user.isEmpty() || user.get().getAuthorities().stream().anyMatch(authority -> "ADMIN".equals(authority.getAuthority()))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User do not exist or already a admin");
+        }
+        userRepository.delete(user.get());
     }
 
 

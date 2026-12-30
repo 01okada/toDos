@@ -9,5 +9,5 @@ import java.util.List;
 public interface AdminService {
     List<UserResponse> getAllUser();
     UserResponse promoteToAdmin(long userId);
-    void deleteNonAdmin(long Id);
+    void deleteNonAdmin(long userId);
 }
